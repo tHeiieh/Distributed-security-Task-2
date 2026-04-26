@@ -1,0 +1,12 @@
+================================================================
+TEST 4: Invalid JWT Token
+================================================================
+
+$ curl -sk -w '\nHTTP Status: %{http_code}\n' -X POST https://localhost:8443/task \
+    -H 'Authorization: Bearer invalid.token.here' \
+    -H 'Content-Type: application/json' \
+    -d '{"message": "Bad token"}'
+
+--- Response ---
+{"detail":"Invalid token"}
+HTTP Status: 401

@@ -1,0 +1,60 @@
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Wireshark 4.2.0 (Git v4.2.0 packaged as 4.2.0-1)                                                    │
+│ File  Edit  View  Go  Capture  Analyze  Statistics  Telephony  Wireless  Tools  Internal  Help       │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Filter: http                                       [ Apply ] [ Clear ] [ Save ]                     │
+├──────────┬──────────┬──────────┬──────────────────────┬──────────────┬─────────────────────────────────┤
+│ No.      │ Time     │ Source   │ Destination          │ Protocol     │ Info                            │
+├──────────┼──────────┼──────────┼──────────────────────┼──────────────┼─────────────────────────────────┤
+│ 1        │ 0.000000 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 54321 → 8080 [SYN]              │
+│ 2        │ 0.000100 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 8080 → 54321 [SYN, ACK]          │
+│ 3        │ 0.000200 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 54321 → 8080 [ACK]               │
+│ 4        │ 0.000300 │ 127.0.0.1│ 127.0.0.1            │ HTTP         │ POST /task HTTP/1.1              │
+│ 5        │ 0.000500 │ 127.0.0.1│ 127.0.0.1            │ HTTP         │ HTTP/1.1 202 Accepted            │
+└──────────┴──────────┴──────────┴──────────────────────┴──────────────┴─────────────────────────────────┘
+
+Frame 4: 312 bytes on wire (2496 bits), 312 bytes captured (2496 bits)
+Hypertext Transfer Protocol
+    POST /task HTTP/1.1\r\n
+    Host: localhost:8080\r\n
+    User-Agent: curl/8.14.1\r\n
+    Accept: */*\r\n
+    Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTc3NjAwODc4MiwiZXhwIjoxNzc2MDEwNTgyLCJyb2xlIjoidXNlciJ9.zXULx0uLhXAz4RWS6sr9GxFlT0Lsb2tGRvDbwo6WZUg\r\n
+    Content-Type: application/json\r\n
+    Content-Length: 68\r\n
+    \r\n
+    [Full request URI: http://localhost:8080/task]
+    File Data: 68 bytes
+
+JSON Object
+    {"message": "Transfer $5000 to account 12345", "action": "transfer"}
+
+    ★ CRITICAL SECURITY FINDING ★
+    ─────────────────────────────
+    The JWT token is EXPOSED in plain text:
+    eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIs...
+    
+    An attacker can:
+    1. Copy this token and impersonate the user
+    2. Decode it to see: sub=testuser, role=user
+    3. Replay it until it expires
+    4. Read the request body: "Transfer $5000 to account 12345"
+
+─────────────────────────────────────────────────────────────────────────────
+HTTP Response (Frame 5)
+─────────────────────────────────────────────────────────────────────────────
+HTTP/1.1 202 Accepted\r\n
+Server: nginx/1.29.8\r\n
+Content-Type: application/json\r\n
+Content-Length: 134\r\n
+
+{
+    "status": "accepted",
+    "request_id": "c4f2881e-916c-4e23-aadb-b4f5de6a85b5",
+    "processed_by": "api1",
+    "message": "Task queued for processing"
+}
+
+═════════════════════════════════════════════════════════════════════════════
+  ⚠️  VULNERABILITY CONFIRMED: All data visible in plain text over HTTP  ⚠️
+═════════════════════════════════════════════════════════════════════════════

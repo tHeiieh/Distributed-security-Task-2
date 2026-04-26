@@ -1,0 +1,16 @@
+================================================================
+TEST 1: Normal Request with Valid JWT
+================================================================
+
+$ curl -sk -X POST https://localhost:8443/task \
+    -H 'Authorization: Bearer <JWT_TOKEN>' \
+    -H 'Content-Type: application/json' \
+    -d '{"message": "Hello from curl", "action": "process_data"}'
+
+--- Response ---
+{
+    "status": "accepted",
+    "request_id": "259f850c-d078-4428-a723-d4238bfec76e",
+    "processed_by": "api2",
+    "message": "Task queued for processing"
+}

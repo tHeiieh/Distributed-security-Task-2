@@ -1,0 +1,14 @@
+   req_id    |     state     | service_name |   time   
+-------------+---------------+--------------+----------
+ c4f2881e... | RECEIVED      | api1         | 15:46:22
+ c4f2881e... | AUTHENTICATED | api1         | 15:46:22
+ c4f2881e... | CONSUMED      | worker1      | 15:46:22
+ c4f2881e... | QUEUED        | api1         | 15:46:22
+ c4f2881e... | PROCESSED     | worker1      | 15:46:23
+ ca64073c... | RECEIVED      | api1         | 15:47:09
+ ca64073c... | AUTHENTICATED | api1         | 15:47:09
+ ca64073c... | CONSUMED      | worker1      | 15:47:09
+ ca64073c... | QUEUED        | api1         | 15:47:09
+ ca64073c... | PROCESSED     | worker1      | 15:47:10
+(10 rows)
+

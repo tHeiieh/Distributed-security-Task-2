@@ -1,0 +1,83 @@
+================================================================
+TEST 8: Database Audit Logs
+================================================================
+
+$ curl -sk 'https://localhost:8443/logs?limit=8' | python3 -m json.tool
+
+--- Response ---
+{
+    "logs": [
+        {
+            "timestamp": "2026-04-12T15:36:49.424781+00:00",
+            "service": "worker1",
+            "request_id": "07c98cea-5642-4b99-8687-7b808055aa19",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:49.114003+00:00",
+            "service": "worker1",
+            "request_id": "e6adc08a-9df7-41ce-8e81-cbd8bfdd17aa",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:49.083845+00:00",
+            "service": "worker1",
+            "request_id": "35f8e8e2-ffb4-4ada-8fad-4049e5976c91",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:49.040224+00:00",
+            "service": "worker1",
+            "request_id": "fc988803-ffcd-4012-9dca-a0b10e46e6d7",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:49.006140+00:00",
+            "service": "worker1",
+            "request_id": "c6e6bfbb-8582-4ea4-9494-664643189aab",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:48.981165+00:00",
+            "service": "worker1",
+            "request_id": "91895ca3-e30e-4e4c-aa58-21de2bf06c00",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:48.950877+00:00",
+            "service": "worker1",
+            "request_id": "706e4be7-51c3-4057-836b-1d7a8d9f93ff",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        },
+        {
+            "timestamp": "2026-04-12T15:36:48.917718+00:00",
+            "service": "worker1",
+            "request_id": "04686f8e-15ae-4128-b6e3-808552a0475d",
+            "action": "TASK_PROCESSED",
+            "status": "success",
+            "source": "worker1",
+            "details": "Task processed by worker1"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+================================================================
+TEST 2: Load Balancing - 6 requests distributed across 3 API instances
+================================================================
+
+Nginx uses 'least_conn' algorithm to distribute requests.
+
+  Request 1 -> api3
+  Request 2 -> api1
+  Request 3 -> api2
+  Request 4 -> api1
+  Request 5 -> api2
+  Request 6 -> api3
+
+Result: Requests distributed across api1, api2, api3

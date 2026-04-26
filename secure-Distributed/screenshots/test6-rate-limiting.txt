@@ -1,0 +1,26 @@
+================================================================
+TEST 6: Rate Limiting (20 rapid requests, limit: 5r/s burst:10)
+================================================================
+
+  Request 1: HTTP 202 Accepted
+  Request 2: HTTP 202 Accepted
+  Request 3: HTTP 202 Accepted
+  Request 4: HTTP 202 Accepted
+  Request 5: HTTP 202 Accepted
+  Request 6: HTTP 202 Accepted
+  Request 7: HTTP 202 Accepted
+  Request 8: HTTP 202 Accepted
+  Request 9: HTTP 202 Accepted
+  *** Request 10: HTTP 429 Too Many Requests *** (Rate limiting activated)
+  Request 11: HTTP 202 Accepted
+  Request 12: HTTP 429 Too Many Requests
+  Request 13: HTTP 429 Too Many Requests
+  Request 14: HTTP 429 Too Many Requests
+  Request 15: HTTP 429 Too Many Requests
+  Request 16: HTTP 429 Too Many Requests
+  Request 17: HTTP 429 Too Many Requests
+  Request 18: HTTP 429 Too Many Requests
+  Request 19: HTTP 429 Too Many Requests
+  Request 20: HTTP 429 Too Many Requests
+
+Results: 10 accepted, 10 rate-limited (HTTP 429)

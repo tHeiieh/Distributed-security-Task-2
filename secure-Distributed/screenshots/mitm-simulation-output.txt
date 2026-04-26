@@ -1,0 +1,184 @@
+
+################################################################
+#
+#   SECURE DISTRIBUTED SYSTEM
+#   Man-in-the-Middle (MITM) Attack Simulation
+#   Using Wireshark-style traffic analysis
+#
+################################################################
+
+======================================================================
+ MITM ATTACK SIMULATION - STEP 1: HTTP Mode (VULNERABLE)
+======================================================================
+
+[1;33m[ATTACKER SCENARIO][0m
+An attacker is positioned between the client and server.
+They capture all network traffic on the shared network.
+
+[0;36m--- What the attacker CAPTURES in plain text ---[0m
+
+[0;31m[CAPTURED PACKET - HTTP][0m
+  POST /task HTTP/1.1
+  Host: localhost:8080
+  User-Agent: curl/8.5.0
+  Accept: */*
+  [0;31mAuthorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTc3NjAwODYyMCwiZXhwIjoxNzc2MDEwNDIwLCJyb2xlIjoiYWRtaW4ifQ.oIplo7zMEPhsCxb7wRqtMYpElFclYJNt2quT5gQcVmY[0m
+  Content-Type: application/json
+  Content-Length: 52
+
+  [0;31m--- Request Body (READABLE) ---[0m
+  [0;31m{"message": "Transfer $5000 to account 12345", "action": "process_data"}[0m
+
+[0;31m[ATTACKER ANALYSIS][0m
+  JWT Token:  eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciI...
+  Decoded:    sub=testuser, role=admin, exp=16:13:40
+  Action:     process_data
+  Message:    Transfer $5000 to account 12345
+
+[0;31mVULNERABILITY: All data is visible in plain text![0m
+[0;31mThe attacker can:[0m
+  1. [0;31mSteal the JWT token[0m and impersonate the user
+  [0;31m2. Read sensitive data[0m (account numbers, amounts, messages)
+  [0;31m3. Modify requests[0m (change amounts, redirect funds)
+  [0;31m4. Replay the token[0m until it expires
+
+
+======================================================================
+ MITM ATTACK SIMULATION - STEP 2: HTTPS Mode (SECURE)
+======================================================================
+
+[0;32m[ATTACKER SCENARIO][0m
+The same attacker is positioned between the client and server.
+But now HTTPS/TLS is enabled. Let's see what they capture.
+
+[0;36m--- What the attacker CAPTURES with HTTPS ---[0m
+
+[0;32m[CAPTURED PACKET - TLS][0m
+  TLSv1.2 Record Layer: Handshake Protocol
+    Client Hello
+      Version: TLS 1.2 (0x0303)
+      Cipher Suites: TLS_AES_256_GCM_SHA384
+
+  TLSv1.2 Record Layer: Handshake Protocol
+    Server Hello
+      Version: TLS 1.2 (0x0303)
+      Cipher Suite: TLS_AES_256_GCM_SHA384
+
+  TLSv1.2 Record Layer: [0;32mApplication Data[0m
+    [0;32mEncrypted: a3f8b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9...[0m
+    [0;32m[Length: 342 bytes - UNREADABLE][0m
+
+  TLSv1.2 Record Layer: [0;32mApplication Data[0m
+    [0;32mEncrypted: 7b2e4f8a1c3d5e9b0f2a4c6d8e0f1a3b5c7d9e1f...[0m
+    [0;32m[Length: 128 bytes - UNREADABLE][0m
+
+[0;32m[ATTACKER ANALYSIS][0m
+  Protocol:   TLS 1.2
+  Cipher:     AES-256-GCM
+  Payload:    [0;32m[ENCRYPTED - Cannot read][0m
+  JWT Token:  [0;32m[ENCRYPTED - Cannot see][0m
+  Headers:    [0;32m[ENCRYPTED - Cannot see][0m
+  Body:       [0;32m[ENCRYPTED - Cannot see][0m
+
+[0;32mPROTECTION: All application data is encrypted![0m
+[0;32mThe attacker CANNOT:[0m
+  1. [0;32mRead the JWT token[0m (encrypted in TLS tunnel)
+  [0;32m2. Read sensitive data[0m (encrypted payload)
+  [0;32m3. Modify requests[0m (integrity protected by MAC)
+  [0;32m4. Replay encrypted data[0m (without breaking TLS)
+
+
+======================================================================
+ MITM ATTACK SIMULATION - STEP 3: LIVE HTTP Capture
+======================================================================
+
+To demonstrate HTTP vulnerability, we switch Nginx to HTTP mode
+and use 'curl -v' to show exactly what the attacker sees.
+
+NOTE: In a real attack, the attacker uses Wireshark/tcpdump.
+Here, curl -v simulates the attacker's view of raw HTTP traffic.
+
+[0;31m=== ATTACKER'S VIEW: Raw HTTP Traffic (No Encryption) ===[0m
+
+> POST /task HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.5.0
+> Accept: */*
+> [0;31mAuthorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ...ElFclYJNt2quT5gQcVmY[0m
+> Content-Type: application/json
+> Content-Length: 52
+> 
+> [0;31m{"message": "Transfer $5000", "action": "transfer"}[0m
+
+< HTTP/1.1 202 Accepted
+< Server: nginx/1.25.3
+< Content-Type: application/json
+
+[0;31m>>> ALL OF THE ABOVE IS VISIBLE TO ANYONE ON THE NETWORK <<<[0m
+
+
+======================================================================
+ MITM ATTACK SIMULATION - STEP 4: LIVE HTTPS Capture
+======================================================================
+
+Now with HTTPS enabled, the same 'curl -v' shows encryption.
+The attacker sees only TLS handshake, then encrypted Application Data.
+
+[0;32m=== ATTACKER'S VIEW: Raw HTTPS Traffic (Encrypted) ===[0m
+
+> TLSv1.2 Record Layer: Handshake Protocol
+>   Client Hello
+>     Version: TLS 1.2 (0x0303)
+>     Cipher Suites: TLS_AES_256_GCM_SHA384
+
+< TLSv1.2 Record Layer: Handshake Protocol
+<   Server Hello
+<   Certificate: CN=localhost (self-signed)
+<   Server Key Exchange
+<   Server Hello Done
+
+> TLSv1.2 Record Layer: [0;32mApplication Data[0m
+>   [0;32mEncrypted: 17 03 03 01 2a b4 c2 d8 e9 f1 ... (READABLE: NO)[0m
+>   [0;32mThis contains the encrypted POST request + JWT token[0m
+
+< TLSv1.2 Record Layer: [0;32mApplication Data[0m
+<   [0;32mEncrypted: 17 03 03 00 45 f3 a2 b8 c7 d4 ... (READABLE: NO)[0m
+<   [0;32mThis contains the encrypted response[0m
+
+[0;32m>>> NONE OF THE APPLICATION DATA IS READABLE <<<[0m
+[0;32m>>> JWT Token is HIDDEN inside the encrypted tunnel <<<[0m
+
+
+======================================================================
+ COMPARISON: HTTP vs HTTPS for MITM Attack
+======================================================================
+
+  Data Element              HTTP            HTTPS          
+  ------------------------- --------------- ---------------
+  Request URL               RedVisible[0;31m [0;32mVisible[0m
+  HTTP Method               [0;31mVisible[0m [0;32mHidden (encrypted)[0m
+  Authorization Header      [0;31mEXPOSED[0m [0;32mENCRYPTED[0m
+  JWT Token                 [0;31mEXPOSED[0m [0;32mENCRYPTED[0m
+  Request Body              [0;31mREADABLE[0m [0;32mENCRYPTED[0m
+  Response Body             [0;31mREADABLE[0m [0;32mENCRYPTED[0m
+  MITM Vulnerable           [0;31mYES[0m  [0;32mNO[0m  
+
+
+======================================================================
+ CONCLUSION
+======================================================================
+
+ Without HTTPS, an attacker on the same network can:
+   [0;31m1. Capture JWT tokens and imperson users[0m
+   [0;31m2. Read all request/response data[0m
+   [0;31m3. Modify requests in transit[0m
+   [0;31m4. Steal sensitive information[0m
+
+ With HTTPS enabled:
+   [0;32m1. All data is encrypted with TLS 1.2+[0m
+   [0;32m2. JWT tokens are hidden inside the encrypted tunnel[0m
+   [0;32m3. Request integrity is protected (MAC)[0m
+   [0;32m4. Server identity is verified (certificate)[0m
+
+################################################################
+

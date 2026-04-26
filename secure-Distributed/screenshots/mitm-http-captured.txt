@@ -1,0 +1,40 @@
+================================================================
+MITM ATTACK - HTTP Traffic Capture (VULNERABLE)
+Wireshark Filter: http
+================================================================
+
+Request:
+  POST http://localhost:8080/task HTTP/1.1
+
+Captured Traffic (curl -v output - same as Wireshark sees):
+
+Note: Unnecessary use of -X or --request, POST is already inferred.
+* Host localhost:8080 was resolved.
+* IPv6: ::1
+* IPv4: 127.0.0.1
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying [::1]:8080...
+* Connected to localhost (::1) port 8080
+* using HTTP/1.x
+> POST /task HTTP/1.1
+> Host: localhost:8080
+> User-Agent: curl/8.14.1
+> Accept: */*
+> Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0dXNlciIsImlhdCI6MTc3NjAwODc4MiwiZXhwIjoxNzc2MDEwNTgyLCJyb2xlIjoidXNlciJ9.zXULx0uLhXAz4RWS6sr9GxFlT0Lsb2tGRvDbwo6WZUg
+> Content-Type: application/json
+> Content-Length: 68
+> 
+} [68 bytes data]
+* upload completely sent off: 68 bytes
+< HTTP/1.1 202 Accepted
+< Server: nginx/1.29.8
+< Date: Sun, 12 Apr 2026 15:46:22 GMT
+< Content-Type: application/json
+< Content-Length: 134
+< Connection: keep-alive
+< 
+{ [134 bytes data]
+100   202  100   134  100    68   7531   3821 --:--:-- --:--:-- --:--:-- 11882
+* Connection #0 to host localhost left intact
+{"status":"accepted","request_id":"c4f2881e-916c-4e23-aadb-b4f5de6a85b5","processed_by":"api1","message":"Task queued for processing"}

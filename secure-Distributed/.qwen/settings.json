@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./generate-certs.sh)",
+      "Bash(docker compose build)",
+      "Bash(docker compose up *)",
+      "Bash(docker compose ps)",
+      "Bash(pip install *)",
+      "Bash(sleep *)",
+      "Bash(python3 *)",
+      "Bash(docker logs *)",
+      "Bash(docker compose restart *)",
+      "Bash(curl *)",
+      "Bash(docker exec *)",
+      "Bash(tee *)",
+      "Bash(docker restart *)"
+    ]
+  },
+  "$version": 3
+}

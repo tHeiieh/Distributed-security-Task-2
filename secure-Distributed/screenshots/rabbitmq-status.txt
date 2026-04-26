@@ -1,0 +1,25 @@
+================================================================
+RabbitMQ Management API - task_queue Status
+================================================================
+
+Queue Name:      task_queue
+Queue Type:      classic
+Durable:         True
+State:           running
+Messages:        0 (ready: 0, unacked: 0)
+Consumers:       1
+
+Message Statistics:
+  Published:   71
+  Delivered:   71
+  Acked:       71
+
+Consumer:
+  Tag:         ctag1.e6624aa8d09140c0b82a5caf5e74481d
+  Active:      True
+  Prefetch:    10
+  Connection:  172.20.0.5:37494 -> 172.20.0.3:5672
+  User:        rabbituser
+
+Management UI: http://localhost:15672
+Credentials:   rabbituser / rabbitpass

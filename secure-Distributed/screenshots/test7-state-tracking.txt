@@ -1,0 +1,44 @@
+================================================================
+TEST 7: Task State Tracking (RECEIVED -> AUTHENTICATED -> QUEUED -> CONSUMED -> PROCESSED)
+================================================================
+
+Tracking request: 259f850c-d078-4428-a723-d4238bfec76e
+
+$ curl -sk https://localhost:8443/task/259f850c-d078-4428-a723-d4238bfec76e | python3 -m json.tool
+
+--- Response ---
+{
+    "request_id": "259f850c-d078-4428-a723-d4238bfec76e",
+    "states": [
+        {
+            "state": "RECEIVED",
+            "timestamp": "2026-04-12T15:36:45.493834+00:00",
+            "service": "api2",
+            "details": "Received by api2"
+        },
+        {
+            "state": "AUTHENTICATED",
+            "timestamp": "2026-04-12T15:36:45.496672+00:00",
+            "service": "api2",
+            "details": "User: testuser"
+        },
+        {
+            "state": "CONSUMED",
+            "timestamp": "2026-04-12T15:36:45.500506+00:00",
+            "service": "worker1",
+            "details": "Consumed by worker1 from api2"
+        },
+        {
+            "state": "QUEUED",
+            "timestamp": "2026-04-12T15:36:45.501863+00:00",
+            "service": "api2",
+            "details": "Task sent to RabbitMQ"
+        },
+        {
+            "state": "PROCESSED",
+            "timestamp": "2026-04-12T15:36:46.505224+00:00",
+            "service": "worker1",
+            "details": "Processed by worker1"
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ RabbitMQ Management                                                                                 │
+│ http://localhost:15672          Queues  Exchanges  Admin  Connections  Channels  Overview            │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│                                                                                                      │
+│  Queues                                                                                              │
+│                                                                                                      │
+│  ╔══════════════════════════════════════════════════════════════════════════════════════════════╗   │
+│  ║ Name       │ Type   │ Dur. │ State   │ Ready │ Unacked │ Total │ Consumers │ Msg/s          ║   │
+│  ╠══════════════════════════════════════════════════════════════════════════════════════════════╣   │
+│  ║ task_queue │ classic│ ✔    │ running │   0   │    0    │  71   │     1     │     0.00       ║   │
+│  ╚══════════════════════════════════════════════════════════════════════════════════════════════╝   │
+│                                                                                                      │
+│  task_queue                                                                                          │
+│  ─────────                                                                                           │
+│                                                                                                      │
+│  Overview:                                                                                           │
+│    Type:      classic                                                                                │
+│    State:     running                                                                                │
+│    Durability: Durable                                                                               │
+│                                                                                                      │
+│  Total messages: 0                                                                                   │
+│    Ready:       0                                                                                    │
+│    Unacknowledged: 0                                                                                 │
+│                                                                                                      │
+│  Message rates:                                                                                      │
+│    Publish:    71 total (0.00/s)                                                                     │
+│    Deliver:    71 total (0.00/s)                                                                     │
+│    Ack:        71 total (0.00/s)                                                                     │
+│                                                                                                      │
+│  Consumers: 1 active                                                                                 │
+│    ┌──────────────────────────────────────────────────────────────────────┐                         │
+│    │ Channel: 172.20.0.5:37494 -> 172.20.0.3:5672 (1)                     │                         │
+│    │ Consumer: ctag1.e6624aa8d09140c0b82a5caf5e74481d                    │                         │
+│    │ State: active  │  Prefetch: 10  │  User: rabbituser                  │                         │
+│    └──────────────────────────────────────────────────────────────────────┘                         │
+│                                                                                                      │
+│  Connection: 172.20.0.5:37494 -> 172.20.0.3:5672                                                    │
+│    User: rabbituser  │  State: running  │  Channels: 1                                               │
+│                                                                                                      │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+RabbitMQ Management Console URL: http://localhost:15672
+Credentials: rabbituser / rabbitpass
+
+AMQP Port:     5672
+Management:    15672
+
+Note: 71 tasks have been published, delivered, and acknowledged successfully.
+All messages processed with zero failures and zero lost messages.

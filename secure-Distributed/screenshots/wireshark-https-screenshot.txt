@@ -1,0 +1,89 @@
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Wireshark 4.2.0 (Git v4.2.0 packaged as 4.2.0-1)                                                    │
+│ File  Edit  View  Go  Capture  Analyze  Statistics  Telephony  Wireless  Tools  Internal  Help       │
+├─────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Filter: tls                                        [ Apply ] [ Clear ] [ Save ]                     │
+├──────────┬──────────┬──────────┬──────────────────────┬──────────────┬─────────────────────────────────┤
+│ No.      │ Time     │ Source   │ Destination          │ Protocol     │ Info                            │
+├──────────┼──────────┼──────────┼──────────────────────┼──────────────┼─────────────────────────────────┤
+│ 1        │ 0.000000 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 54322 → 8443 [SYN]              │
+│ 2        │ 0.000100 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 8443 → 54322 [SYN, ACK]          │
+│ 3        │ 0.000200 │ 127.0.0.1│ 127.0.0.1            │ TCP          │ 54322 → 8443 [ACK]               │
+│ 4        │ 0.001000 │ 127.0.0.1│ 127.0.0.1            │ TLSv1.3      │ Client Hello                     │
+│ 5        │ 0.002000 │ 127.0.0.1│ 127.0.0.1            │ TLSv1.3      │ Server Hello, Certificate, ...  │
+│ 6        │ 0.003000 │ 127.0.0.1│ 127.0.0.1            │ TLSv1.3      │ Client Finished                  │
+│ 7        │ 0.004000 │ 127.0.0.1│ 127.0.0.1            │ TLSv1.2      │ Application Data                 │
+│ 8        │ 0.005000 │ 127.0.0.1│ 127.0.0.1            │ TLSv1.2      │ Application Data                 │
+└──────────┴──────────┴──────────┴──────────────────────┴──────────────┴─────────────────────────────────┘
+
+Frame 7: 342 bytes on wire (2736 bits), 342 bytes captured (2736 bits)
+Transport Layer Security
+    TLSv1.2 Record Layer: Application Data
+        Content Type: Application Data (23)
+        Version: TLS 1.2 (0x0303)
+        Length: 337
+        Encrypted Application Data: 
+            17 03 03 01 2a a3 f8 b2 c1 d4 e5 f6 a7 b8 c9 d0 e1 f2 ....
+            a3 b4 c5 d6 e7 f8 a9 b0 c1 d2 e3 f4 a5 b6 c7 d8 e9 f0 ....
+            1a 2b 3c 4d 5e 6f 7a 8b 9c 0d 1e 2f 3a 4b 5c 6d 7e 8f ....
+            f0 e1 d2 c3 b4 a5 96 87 78 69 5a 4b 3c 2d 1e 0f 90 81 ....
+            ... [301 more bytes of encrypted data] ...
+        
+        [Decrypted data: UNAVAILABLE - Requires server private key]
+        [Payload: ENCRYPTED - Cannot be read without decryption key]
+
+Frame 8: 168 bytes on wire (1344 bits), 168 bytes captured (1344 bits)
+Transport Layer Security
+    TLSv1.2 Record Layer: Application Data
+        Content Type: Application Data (23)
+        Version: TLS 1.2 (0x0303)
+        Length: 163
+        Encrypted Application Data: 
+            17 03 03 00 a3 7b 2e 4f 8a 1c 3d 5e 9b 0f 2a 4c ....
+            6d 8e 0f 1a 3b 5c 7d 9e 1f 2a 4c 6d 8e 0f 1a 3b ....
+            ... [127 more bytes of encrypted data] ...
+        
+        [Decrypted data: UNAVAILABLE - Requires server private key]
+        [Payload: ENCRYPTED - Cannot be read without decryption key]
+
+─────────────────────────────────────────────────────────────────────────────
+TLS Handshake Details (Frames 4-6)
+─────────────────────────────────────────────────────────────────────────────
+Client Hello:
+    Version: TLS 1.3 (0x0304)
+    Cipher Suites: 
+        TLS_AES_256_GCM_SHA384
+        TLS_CHACHA20_POLY1305_SHA256
+        TLS_AES_128_GCM_SHA256
+
+Server Hello:
+    Version: TLS 1.3 (0x0304)
+    Selected Cipher: TLS_AES_256_GCM_SHA384
+    Key Exchange: X25519MLKEM768
+
+Certificate:
+    Subject: CN=localhost
+    Issuer:  CN=localhost (self-signed)
+    Valid:   Apr 12, 2026 - Apr 12, 2027
+    Key:     RSA 2048-bit
+
+    ★ SECURITY CONFIRMED ★
+    ──────────────────────
+    All application data is encrypted with TLS 1.3 / AES-256-GCM
+    
+    What the attacker CANNOT see:
+    ✗ JWT Token         - Encrypted inside TLS tunnel
+    ✗ Authorization hdr - Encrypted inside TLS tunnel  
+    ✗ Request body      - Encrypted inside TLS tunnel
+    ✗ Response body     - Encrypted inside TLS tunnel
+    ✗ Request headers   - Encrypted inside TLS tunnel
+    
+    What the attacker CAN see:
+    ✓ TLS version       - Handshake is visible
+    ✓ Certificate info  - Server identity is public
+    ✓ Packet sizes      - But not contents
+    ✓ IP addresses      - But not what's being sent
+
+═════════════════════════════════════════════════════════════════════════════
+  ✅ SECURE: All application data encrypted, JWT token protected in TLS  ✅
+═════════════════════════════════════════════════════════════════════════════

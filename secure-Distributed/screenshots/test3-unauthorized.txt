@@ -1,0 +1,12 @@
+================================================================
+TEST 3: Unauthorized Request (No JWT Token)
+================================================================
+
+$ curl -sk -w '\nHTTP Status: %{http_code}\n' -X POST https://localhost:8443/task \
+    -H 'Content-Type: application/json' \
+    -d '{"message": "No auth"}'
+
+--- Response ---
+{"detail":"Missing Authorization header"}
+HTTP Status: 401
+

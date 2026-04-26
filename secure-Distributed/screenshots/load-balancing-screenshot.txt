@@ -1,0 +1,49 @@
+================================================================
+LOAD BALANCING DEMONSTRATION - 6 Requests via curl
+================================================================
+
+Nginx Configuration:
+  Algorithm:    least_conn
+  Upstream:     api1:8000, api2:8000, api3:8000
+  HTTPS Port:   8443
+
+================================================================
+Test Results (6 sequential requests):
+================================================================
+
+Request 1 -> api3  (HTTP 202 Accepted)
+Request 2 -> api1  (HTTP 202 Accepted)
+Request 3 -> api2  (HTTP 202 Accepted)
+Request 4 -> api1  (HTTP 202 Accepted)
+Request 5 -> api2  (HTTP 202 Accepted)
+Request 6 -> api3  (HTTP 202 Accepted)
+
+================================================================
+Distribution Summary:
+================================================================
+
+  api1:  2 requests  (33%)
+  api2:  2 requests  (33%)
+  api3:  2 requests  (33%)
+
+  Unique instances hit: 3/3
+
+================================================================
+Each Response Format:
+================================================================
+
+{
+    "status": "accepted",
+    "request_id": "<unique-uuid>",
+    "processed_by": "api1|api2|api3",    ← Shows which instance handled it
+    "message": "Task queued for processing"
+}
+
+================================================================
+Load Balancing Confirmed:
+================================================================
+
+✅ Requests are distributed across all 3 API instances
+✅ least_conn algorithm ensures even distribution
+✅ Each instance processes requests independently
+✅ All instances share the same database and RabbitMQ

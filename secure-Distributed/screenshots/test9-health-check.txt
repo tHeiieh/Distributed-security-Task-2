@@ -1,0 +1,12 @@
+================================================================
+TEST 9: Health Check
+================================================================
+
+$ curl -sk https://localhost:8443/health | python3 -m json.tool
+
+--- Response ---
+{
+    "status": "healthy",
+    "instance": "api3",
+    "timestamp": "2026-04-12T15:36:51.445381+00:00"
+}

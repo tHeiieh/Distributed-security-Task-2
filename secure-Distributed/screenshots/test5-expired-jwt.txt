@@ -1,0 +1,12 @@
+================================================================
+TEST 5: Expired JWT Token
+================================================================
+
+$ curl -sk -w '\nHTTP Status: %{http_code}\n' -X POST https://localhost:8443/task \
+    -H 'Authorization: Bearer <EXPIRED_TOKEN>' \
+    -H 'Content-Type: application/json' \
+    -d '{"message": "Expired token"}'
+
+--- Response ---
+{"detail":"Token has expired"}
+HTTP Status: 401

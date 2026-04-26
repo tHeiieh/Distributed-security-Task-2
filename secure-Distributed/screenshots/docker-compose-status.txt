@@ -1,0 +1,9 @@
+time="2026-04-12T17:48:27+02:00" level=warning msg="/home/user/secure-Distributed/docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+NAME                          IMAGE                          COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+secure-distributed-api1       secure-distributed-api1        "uvicorn main:app --…"   api1       29 minutes ago   Up 29 minutes             
+secure-distributed-api2       secure-distributed-api2        "uvicorn main:app --…"   api2       29 minutes ago   Up 29 minutes             
+secure-distributed-api3       secure-distributed-api3        "uvicorn main:app --…"   api3       29 minutes ago   Up 29 minutes             
+secure-distributed-db         postgres:15-alpine             "docker-entrypoint.s…"   db         29 minutes ago   Up 29 minutes (healthy)   0.0.0.0:5433->5432/tcp, :::5433->5432/tcp
+secure-distributed-nginx      nginx:alpine                   "/docker-entrypoint.…"   nginx      29 minutes ago   Up About a minute         0.0.0.0:8080->80/tcp, :::8080->80/tcp, 0.0.0.0:8443->443/tcp, :::8443->443/tcp
+secure-distributed-rabbitmq   rabbitmq:3-management-alpine   "docker-entrypoint.s…"   rabbitmq   30 minutes ago   Up 30 minutes (healthy)   4369/tcp, 5671/tcp, 0.0.0.0:5672->5672/tcp, :::5672->5672/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 0.0.0.0:15672->15672/tcp, :::15672->15672/tcp
+secure-distributed-worker     secure-distributed-worker      "python worker.py"       worker     29 minutes ago   Up 29 minutes             
